@@ -28,10 +28,6 @@ ___
 ==🟠writeln==("a") -> vai imprimir a e garantir q o proximo write é feito uma linha a baixo
 ___
 ==🟠read==("X") -> lê o input do utilizador e unifica-o à variável
-____
-?
-![[Pasted image 20261119101619.png]]
-?
 ___
 ciclo forloop básico -> ==🟠forloop(Cont, N) :- Cont =< N, writeln(Cont), Cont_mais_um is Cont + 1, forloop(Cont_mais_um, N).==
 ___
