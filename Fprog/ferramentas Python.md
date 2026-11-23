@@ -64,7 +64,7 @@
 - s.strip() -> "Olá, Mundo!"  (remove espaços nas pontas)
 - s.lower() -> "  olá, mundo!  "
 - s.upper()  -> "  OLÁ, MUNDO!  "
-- s.replace("Mundo", "Python") -> "Olá, Python!"
+- s.replace("Mundo", "Python") -> "Olá, Python!" (serve para trocar letra/palavra, tirar espacos ou carateres especiais)
 - "a,b,c".split(",")  -> ['a',  'b',  'c']
 - "-".join(["a", "b"])  -> "a-b"  (inverso do split)
 - "python".startswith("py") -> True
@@ -103,3 +103,10 @@ all(c.isalpha() for c in p) -> False (nem todos são letras)
 p = "abc123!"
 any(c in string.punctuation for c in p)  -> True (tem símbolo)
 
+- "palavra".encode("utf-8") -> vai codificar para utf-8
+- "palavra".decode("utf-8") -> vai descodificar para utf-8
+
+- print("olá\nmundo") -> vai printar ola e mundo em 2duas linha diferentes
+- print("olá\ \mundo") -> vai printar olá\mundo
+- print("ela disse \ "ola\ "") -> permite que haja "" dentro e que os printe(isto funciona com qlqr carater especial)
+- print(r"qlqr \coisa:;.!") -> vai apresentar os careteres especiais como eles estão
