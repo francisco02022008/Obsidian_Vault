@@ -43,4 +43,52 @@ ex:[E1, E2 | Cauda] = [ola, sim, nao]
      vai devolver Cauda = [sim, nao]
 ex: [hf | Cauda] = [ca, ola]
  devolve False pq "hf" não é variavel e nao dá para unificar com "ca"
+ ___
+paresLista([Lista], [Pos]) :-
+	==🟠forall==(member(P, Pos), (==🟠nth1==(P, Lista, N).
+-> sinônimo de "para cada P em Pos, dá a N o valor correspondente ao índice P da Lista"
+ou seja
+->forall percorre cada elemento de uma lista 
+->nth1 atribui o valor da variável da Lista com índice P a N (todas as variáveis do exemplo podem ter outros nomes). 
+___
+A = [rock, metal, rock].
+==🟠sort==(A, B).
+B = [metal, rock]
+->sort ordena(Crescente) e elimina os elementos repetidos de A e cria uma nova lista B com eles
 
+A=[1, 2 ,3]
+==🟠sort==(==🟠0==, @>=, A, B)
+B= [3, 2 ,1]
+-> com o sort assim, ele vai criar a lista nova mas com ordem contraria (decrescente)
+___
+A = [rock, metal, rock].
+length(A, B). 
+B = 3
+-> ==🟠length== conta a quantidade de elementos que A tem e unifica esse valor a B
+___
+track(t_1, musicaA, [artistaA], albumA, rock, 50).
+==🟠findall==(Genero, track( _, _, _, _, Genero, _), Generos)
+-> o findal vai prcurar o valor da variavel definida em track, vau unificar Genero a esse valor e adicionar genero á lista Generos
+___
+==🟠member==(ana, [rui, ana]).
+devolve True
+-> member(a, [b]) verifica se a é um dos elementos da lista b
+ou
+?- ==🟠member==(N, [a, b, c]).
+N = a ;
+N = b ;
+N = c.
+-> percorre a lista toda e unifica a variavel a cada elemento.
+___
+cubo(X, Y) :- Y is X * X * X.
+?- ==🟠maplist==(cubo, [1, 2, 3], L).  
+->maplist aplica dá o valor de cada elemento da lista á primeira variável da função e retorna uma lista nova (L) com cada resposta, se tiver uma segunda lista, os elementos desta vão ser atribuídos á segunda variável e assim por diante.
+(o numero de listas ou constantes tem q ser igual ao numero de variáveis da função -1, para deixar uma variável livre, e esta deve estar definida/unificada)
+
+multiplica(Factor, X, Y, Z) :- Z is X * Y * Factor.
+?- maplist(multiplica(10), [1, 2, 3], [1, 2, 3], L).
+L = [10, 40, 90].
+___
+?- ==🟠include==(integer, [a, 1, b, 2, c], L).
+L = [1, 2].
+-> include pega no que tiver na lista e seja da classe que está na primeira posição(integer, var, nonvar...) e adiciona á lista

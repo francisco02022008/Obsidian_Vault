@@ -4,13 +4,15 @@
 
 - git add "nome ficheiro" -> adiciona o ficheiro ao repositório local (para o git começar a dar track nele)
 
-- git remote add origin https://github.com/"nome da conta" /"nome repositório" -> associa o repositorio local com o remoto (criar primeiro o remoto no github)
+- git add .  -> adiciona todos os ficheiros ao repositório local 
 
 - git commit -m "descrição" -> guarda as alterações na branch
 
 - git status -> apresenta que ficheiros estão no repositório local e o que foi alterado
 
 -  git push -u origin main -> envia as alterações para o repositório remoto (proxima vez, desde que se esteja na main só é preciso dar "git push")
+
+- git branch --set-upstream-to=origin/main master -> caso o repositorio local for "master" em vez de "main", isto corrige e possibilita o push
 
 - git remote -v -> dá nos o url do repositorio remoto para o qual vamos mandar alterações
 
